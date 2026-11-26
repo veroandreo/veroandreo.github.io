@@ -615,3 +615,111 @@ main h3 { margin-top: 1.5rem; }
   .nav-footer-right  { order: 2 !important; flex-basis: 100%; text-align: center; }
   .nav-footer-left   { order: 3 !important; flex-basis: 100%; text-align: center; }
 }
+
+// ── Cursos: timeline ─────────────────────────────────────────────────────────
+// Plantilla en courses/courses.ejs, datos en courses/courses.yml.
+// Un color por tipo de curso: badge, punto del timeline y borde de la tarjeta.
+$course-types: (
+  "postgraduate":  ($navy,                $navy-tint),
+  "course":        (darken($risk-low, 6%), #EDF4EE),
+  "short-course":  (darken($teal, 4%),    $teal-tint),
+  "workshop":      (darken($ochre, 18%),  $ochre-tint),
+  "summer-school": (#7A4E8C,              #F3EDF6),
+);
+
+.course-filters {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin: 0.5rem 0 2rem;
+}
+.course-filter {
+  font-family: $font-family-monospace; font-size: 0.78rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  background: #fff; color: $muted;
+  border: 1px solid $rule; border-radius: 999px;
+  padding: 0.3rem 0.85rem; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  .count { opacity: 0.6; margin-left: 0.2rem; }
+  &:hover { border-color: $teal; color: $teal; }
+  &.active { background: $navy; border-color: $navy; color: #fff; }
+}
+
+.course-year {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0 1.75rem;
+  &[hidden] { display: none; }
+}
+.course-year-label {
+  font-family: $headings-font-family; font-size: 1.6rem; font-weight: 500;
+  color: $navy; margin: 0; padding-top: 0.6rem;
+  border: none; text-align: right;
+  position: sticky; top: 5rem; align-self: start;
+}
+.course-year-items {
+  border-left: 2px solid $rule;
+  padding: 0 0 1.5rem 1.75rem;
+}
+
+.course-card {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  border-left: 4px solid $rule;
+  box-shadow: 0 1px 6px rgba(14, 42, 61, 0.08);
+  padding: 0.9rem 1.15rem 1rem;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+  &:hover { box-shadow: 0 6px 20px rgba(14, 42, 61, 0.16); transform: translateY(-1px); }
+  &[hidden] { display: none; }
+
+  // Punto sobre la línea del timeline
+  &::before {
+    content: ""; position: absolute;
+    left: calc(-1.75rem - 4px - 7px); top: 1.15rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: $paper; border: 3px solid $rule;
+  }
+}
+
+.course-badges { display: flex; gap: 0.4rem; margin-bottom: 0.4rem; }
+.course-type,
+.course-lang {
+  font-family: $font-family-monospace; font-size: 0.68rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  border-radius: 4px; padding: 0.1rem 0.45rem;
+}
+.course-lang { background: $paper; color: $muted; border: 1px solid $rule; }
+
+.course-title {
+  font-size: 1.1rem; line-height: 1.35; margin: 0 0 0.3rem;
+  // Mismo peso y color con o sin link (el tema pone h3 en 600)
+  &, a { font-weight: 400; color: $ink; }
+  a { border-bottom: none !important; }
+  a:hover { color: $teal; }
+}
+.course-meta { color: $muted; font-size: 0.9rem; margin: 0; .sep { margin: 0 0.25rem; opacity: 0.6; } }
+.course-note { color: $muted; font-size: 0.85rem; font-style: italic; margin: 0.25rem 0 0; }
+
+.course-card a.course-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 0.65rem; font-size: 0.85rem; font-weight: 700;
+  color: $teal !important; border-bottom: none !important;
+  &:hover { color: $ochre !important; }
+}
+
+@each $name, $c in $course-types {
+  $fg: nth($c, 1); $bg: nth($c, 2);
+  .course-card.type-#{$name} {
+    border-left-color: $fg;
+    &::before { border-color: $fg; }
+    .course-type { background: $bg; color: $fg; }
+  }
+  .course-filter.type-#{$name}.active { background: $fg; border-color: $fg; }
+}
+
+@media screen and (max-width: 575.98px) {
+  .course-year { grid-template-columns: minmax(0, 1fr); }
+  .course-year-label { position: static; text-align: left; padding: 0 0 0.5rem; }
+  .course-year-items { padding-left: 1.25rem; }
+  .course-card::before { left: calc(-1.25rem - 4px - 7px); }
+}

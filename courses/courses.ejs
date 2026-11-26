@@ -1,0 +1,55 @@
+<%
+// Timeline de cursos agrupado por año. Datos en courses.yml; estilos en
+// assets/_andreo-comun.scss (sección "Cursos: timeline"); filtro por tipo en
+// el <script> de courses/index.qmd.
+const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const linkInfo = (url) => {
+  if (/github\.com/.test(url)) return { icon: "fa-brands fa-github", label: "Material" };
+  if (/gitlab\.com/.test(url)) return { icon: "fa-brands fa-gitlab", label: "Material" };
+  return { icon: "fa-solid fa-arrow-up-right-from-square", label: "Course site" };
+};
+const groups = [];
+for (const item of items) {
+  const year = (String(item.date).match(/\d{4}/) || [""])[0];
+  let g = groups[groups.length - 1];
+  if (!g || g.year !== year) { g = { year, items: [] }; groups.push(g); }
+  g.items.push(item);
+}
+const types = [...new Set(items.map((i) => i.type).filter(Boolean))];
+%>
+```{=html}
+<div class="course-filters" role="group" aria-label="Filter by type">
+  <button type="button" class="course-filter active" data-type="all">All <span class="count"><%= items.length %></span></button>
+<% for (const t of types) { %>
+  <button type="button" class="course-filter type-<%= slug(t) %>" data-type="<%= slug(t) %>"><%= t %> <span class="count"><%= items.filter((i) => i.type === t).length %></span></button>
+<% } %>
+</div>
+
+<div class="course-timeline">
+<% for (const g of groups) { %>
+  <section class="course-year">
+    <h2 class="course-year-label"><%= g.year %></h2>
+    <div class="course-year-items">
+<% for (const item of g.items) { const link = item.url ? linkInfo(item.url) : null; %>
+      <article class="course-card type-<%= slug(item.type) %>" data-type="<%= slug(item.type) %>">
+        <div class="course-badges">
+          <span class="course-type"><%= item.type %></span>
+          <% if (item.lang) { %><span class="course-lang"><%= String(item.lang).toUpperCase() %></span><% } %>
+        </div>
+        <h3 class="course-title<%= item.url ? "" : " no-anchor" %>">
+          <% if (item.url) { %><a class="no-external" href="<%= item.url %>" target="_blank" rel="noopener"><%= item.title %></a><% } else { %><%= item.title %><% } %>
+        </h3>
+        <p class="course-meta">
+          <%= item.institution %><% if (item.location) { %> <span class="sep">·</span> <%= item.location %><% } %> <span class="sep">·</span> <%= item.date %>
+        </p>
+        <% if (item.note) { %><p class="course-note"><%= item.note %></p><% } %>
+        <% if (link) { %>
+        <a class="course-link no-external" href="<%= item.url %>" target="_blank" rel="noopener"><i class="<%= link.icon %>" aria-hidden="true"></i> <%= link.label %></a>
+        <% } %>
+      </article>
+<% } %>
+    </div>
+  </section>
+<% } %>
+</div>
+```

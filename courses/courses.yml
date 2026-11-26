@@ -1,0 +1,217 @@
+# Cursos y talleres. Cada entrada es una tarjeta del timeline de courses/index.qmd.
+#
+#   title        nombre del curso
+#   date         YYYY-MM-01 (solo importan año y mes)
+#   type         Postgraduate | Course | Short course | Workshop | Summer school
+#                (define el color del badge y los botones de filtro)
+#   institution  quién lo organiza / evento
+#   location     ciudad, país (o "Online")
+#   lang         es | en
+#   url          material del curso (opcional; sin url no hay botón)
+#   note         línea extra opcional (co-docentes, etc.)
+
+- title: "From satellite data to disease risk maps: a practical introduction to species distribution modeling"
+  date: 2026-05-01
+  type: Workshop
+  institution: University of Pavia, HerIT4future project
+  location: Pavia, Italy
+  lang: en
+  url: https://veroandreo.github.io/pavia-2026/notebooks/
+
+- title: Análisis de severidad de incendios y estimación de área quemada
+  date: 2026-04-01
+  type: Workshop
+  institution: Jornadas UNC 360 - Edición Biología, Universidad Nacional de Córdoba
+  location: Córdoba, Argentina
+  lang: es
+  url: https://veroandreo.github.io/jornadas360-biologia/taller_jornadas360.html
+
+- title: GRASS GIS for Earth Observation data processing with Jupyter notebooks
+  date: 2024-12-01
+  type: Workshop
+  institution: FOSS4G 2024
+  location: Belém, Brazil
+  lang: en
+  url: https://github.com/veroandreo/foss4g2024_grass4rs
+
+- title: "Let's combine GRASS, Python and R: satellite time series data for species distribution modeling"
+  date: 2024-07-01
+  type: Workshop
+  institution: FOSS4G Europe 2024
+  location: Tartu, Estonia
+  lang: en
+  url: https://veroandreo.github.io/grass_foss4geu_2024/
+
+- title: Procesamiento y análisis de series temporales en GRASS GIS
+  date: 2023-09-01
+  type: Postgraduate
+  institution: Instituto Gulich, CONAE-UNC
+  location: Córdoba, Argentina
+  lang: es
+  url: https://veroandreo.github.io/curso-grass-gis/
+
+- title: Using Satellite Data for Species Distribution Modeling with GRASS GIS and R
+  date: 2023-04-01
+  type: Workshop
+  institution: Center for Geospatial Analytics, North Carolina State University
+  location: Raleigh, NC, USA
+  lang: en
+  url: https://veroandreo.github.io/grass_ncsu_2023/
+
+- title: Taller git & GitHub
+  date: 2023-03-01
+  type: Workshop
+  institution: Instituto Gulich, CONAE-UNC
+  location: Córdoba, Argentina
+  lang: es
+  url: https://github.com/veroandreo/Taller_IG_Git_GitHub
+  note: Joint workshop with Pablo Paccioretti
+
+- title: GRASS GIS for remote sensing data processing and analysis
+  date: 2022-08-01
+  type: Workshop
+  institution: FOSS4G 2022
+  location: Florence, Italy
+  lang: en
+  url: https://github.com/veroandreo/foss4g2022_grass4rs
+
+- title: Analyzing space-time satellite data for disease ecology applications with GRASS GIS and R
+  date: 2021-08-01
+  type: Summer school
+  institution: OpenGeoHub Summer School 2021
+  location: Online
+  lang: en
+  url: https://veroandreo.github.io/grass_opengeohub2021/presentation.html
+
+- title: Procesamiento y análisis de datos espaciales en GRASS GIS
+  date: 2021-03-01
+  type: Course
+  institution: Instituto Gulich, CONAE-UNC
+  location: Online
+  lang: es
+  url: https://gitlab.com/veroandreo/maie-procesamiento/-/tree/taller-grass-online
+
+- title: Procesamiento digital de imágenes satelitales y SIG
+  date: 2020-08-01
+  type: Postgraduate
+  institution: Maestría en Aplicaciones de la Información Espacial, Instituto Gulich, CONAE-UNC
+  location: Córdoba, Argentina
+  lang: es
+  url: https://gitlab.com/veroandreo/maie-procesamiento
+
+- title: Analysis of space-time satellite data for disease ecology applications with GRASS GIS and R stats
+  date: 2019-09-01
+  type: Summer school
+  institution: OpenGeoHub Summer School
+  location: Münster, Germany
+  lang: en
+  url: https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_rstats_disease_ecology
+
+- title: Analyzing space-time satellite data with GRASS GIS for environmental monitoring
+  date: 2019-09-01
+  type: Summer school
+  institution: OpenGeoHub Summer School
+  location: Münster, Germany
+  lang: en
+  url: https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_lst
+
+- title: Introduction to GRASS GIS
+  date: 2019-09-01
+  type: Summer school
+  institution: OpenGeoHub Summer School
+  location: Münster, Germany
+  lang: en
+  url: https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/intro
+  note: Joint presentation with Markus Neteler
+
+- title: Spatio-temporal data processing & visualization in GRASS GIS
+  date: 2019-08-01
+  type: Workshop
+  institution: FOSS4G 2019
+  location: Bucharest, Romania
+  lang: en
+  url: https://github.com/veroandreo/tgrass-foss4g2019
+
+- title: Object-based image analysis (OBIA) with GRASS GIS
+  date: 2019-08-01
+  type: Workshop
+  institution: FOSS4G 2019
+  location: Bucharest, Romania
+  lang: en
+
+- title: Manejo y análisis de series temporales en GRASS GIS
+  date: 2019-04-01
+  type: Short course
+  institution: Instituto Gulich, CONAE-UNC
+  location: Córdoba, Argentina
+  lang: es
+  url: https://gitlab.com/veroandreo/grass-gis-conae
+
+- title: Manejo y análisis series de tiempo en GRASS GIS
+  date: 2018-12-01
+  type: Short course
+  institution: Universidad Nacional de Córdoba
+  location: Córdoba, Argentina
+  lang: es
+  url: https://gitlab.com/veroandreo/grass-gis-short-course-cba
+
+- title: "Procesamiento de series de tiempo con GRASS GIS: aplicaciones en Ecología y Ambiente"
+  date: 2018-10-01
+  type: Postgraduate
+  institution: Universidad Nacional de Río Cuarto
+  location: Córdoba, Argentina
+  lang: es
+  url: https://gitlab.com/veroandreo/curso-grass-gis-rioiv
+
+- title: Big geodata management and analysis using GRASS GIS
+  date: 2018-08-01
+  type: Workshop
+  institution: FOSS4G 2018
+  location: Dar es Salaam, Tanzania
+  lang: en
+  url: https://github.com/veroandreo/grass_foss4g_2018_workshop
+
+- title: Spatio-temporal data processing and visualization with GRASS GIS
+  date: 2018-08-01
+  type: Summer school
+  institution: GEOSTAT Summer School 2018
+  location: Prague, Czech Republic
+  lang: en
+  url: https://gitlab.com/veroandreo/grass-gis-geostat-2018/-/blob/master/pdf/tgrass.pdf
+
+- title: GRASS GIS crash course
+  date: 2017-11-01
+  type: Short course
+  institution: ITC, University of Twente
+  location: Enschede, The Netherlands
+  lang: en
+  url: https://github.com/veroandreo/grass_workshop_itc
+
+- title: "TGRASS: temporal data processing with GRASS GIS"
+  date: 2017-07-01
+  type: Workshop
+  institution: FOSS4G Europe
+  location: Paris, France
+  lang: en
+  url: https://github.com/veroandreo/tgrass_workshop_foss4g_eu
+
+- title: Biología y Ecología de huéspedes y vectores
+  date: 2016-05-01
+  type: Postgraduate
+  institution: Maestría en Aplicaciones de la Información Espacial, Instituto Gulich, CONAE-UNC
+  location: Córdoba, Argentina
+  lang: es
+
+- title: "TGRASS: Procesamiento de series de tiempo con GRASS GIS"
+  date: 2016-04-01
+  type: Workshop
+  institution: FOSS4G Argentina
+  location: Buenos Aires, Argentina
+  lang: es
+
+- title: Introducción a GRASS GIS
+  date: 2015-11-01
+  type: Course
+  institution: ISEA, Universidad Nacional de Córdoba
+  location: Córdoba, Argentina
+  lang: es

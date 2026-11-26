@@ -32,7 +32,7 @@ index.qmd             home: hero con la bio, Interests, Skills, publicaciones,
 publications/         una carpeta por publicación, cada una con su index.qmd
 posts/                idem posts
 talks/                idem charlas y talleres
-courses/index.qmd     página de cursos (una lista a mano, sin listing)
+courses/              página de cursos: datos en courses.yml, plantilla courses.ejs
 assets/
   ├── _andreo-base.scss              paleta y tipografías
   ├── andreo-d-navy-hero-split.scss  la opción de diseño en uso
@@ -41,8 +41,8 @@ assets/
   ├── img/                           avatar, caricatura, favicon, headers, logos
   ├── cv.pdf                         el CV para descargar
   └── cv.html                        el mismo CV, para ver en el navegador
-migrate/              scripts de migración y mantenimiento, y `about-old.qmd`
-                      - local, no versionada
+migrate/              scripts de migración desde hugo y mantenimiento, y 
+                      `about-old.qmd` - solo local, no versionada
 ```
 
 **`migrate/` no está en el repo.** Está en el `.gitignore`, así que vive sólo en
@@ -64,7 +64,7 @@ Casi todo vive en dos archivos. Regla práctica: **si se ve igual en las cuatro
 opciones de diseño, está en `_andreo-comun.scss`; si es propio de esta opción,
 está en `andreo-d-navy-hero-split.scss`**.
 
-| Quiero cambiar… | Archivo | Buscar |
+| Para cambiar… | Archivo | Buscar |
 |---|---|---|
 | Colores de la paleta | `assets/_andreo-base.scss` | `// Primarios` |
 | Tipografías | `assets/_andreo-base.scss` | `// Tipografías` |
@@ -122,7 +122,7 @@ Las opciones A y C piden además un ajuste en `index.qmd` (para la C,
 
 **Ojo**: las reglas del hero (`.hero-split` y compañía) viven **sólo** en el
 archivo D. A, B y C se escribieron cuando el hero salía del bloque `about:` de
-Quarto, así que si hoy cambiás de opción hay que llevarse esas reglas al archivo
+Quarto, así que al cambiar de opción hay que llevar esas reglas al archivo
 elegido, o el hero queda sin estilo.
 
 **Orden y precedencia**: Quarto compila los archivos en orden. En `scss:defaults`
@@ -171,6 +171,13 @@ en el título como en el cuerpo.
 Posts y charlas son igual, en `posts/` y `talks/`. Las charlas además usan
 `event`, `event_url`, `location` y `when`.
 
+Los cursos no tienen carpeta propia: son entradas de `courses/courses.yml`
+(`title`, `date`, `type`, `institution`, `location`, `lang`, `url`, `note`). Se
+muestran como timeline por año con la plantilla `courses/courses.ejs`. Los botones
+de filtro salen de los valores de `type`, y cada tipo tiene su color en
+`$course-types`, en `_andreo-comun.scss`. Al agregar un tipo nuevo, sumarle ahí un
+color; si no, la tarjeta queda gris.
+
 ### Cuántas publicaciones o posts se muestran
 
 | Dónde | Archivo | Clave |
@@ -206,7 +213,7 @@ Las secciones son `##` con la clase del rótulo:
 Para un listado hacen falta **dos cosas**: la declaración en el front matter
 (`listing: - id: latest-publications …`) y el div donde va (`::: {#latest-publications} :::`).
 
-> **Ojo:** si borrás el div pero dejás la declaración, Quarto renderiza el
+> **Ojo:** si se borra el div pero queda la declaración, Quarto renderiza el
 > listado igual y lo cuelga **al final de la página**. Para sacar una sección hay
 > que borrar las dos partes.
 
@@ -342,7 +349,7 @@ python3 migrate/aplicar_categorias.py             # escribe los .qmd
 ```
 
 Para fusionar dos categorías, agregar la línea al mapa y volver a correrlo. El
-script relee los archivos cada vez, así que no importa si editaste a mano.
+script relee los archivos cada vez, así que no importa si hubo ediciones a mano.
 
 ### El CV
 
@@ -379,27 +386,16 @@ El sitio está en <https://veroandreo.github.io>. Para publicar un cambio:
 git add -A && git commit -m "..." && git push
 ```
 
-Y listo. El workflow `.github/workflows/publish.yml` renderiza con Quarto 1.7.31
+El workflow `.github/workflows/publish.yml` renderiza con Quarto 1.7.31
 y empuja el HTML a la rama `gh-pages`, que es la que sirve GitHub Pages. Tarda
 alrededor de un minuto. Para seguirlo: `gh run watch`.
 
 **No hace falta renderizar antes de pushear**, ni commitear `_site/`: lo hace el
-workflow. Renderizá local sólo para mirar el resultado antes de subirlo.
+workflow. Renderizar en local sólo sirve para mirar el resultado antes de subirlo.
 
-Si actualizás Quarto en tu máquina, subí también la versión del workflow (línea
+Al actualizar Quarto en local, actualizar también la versión del workflow (línea
 `version:`) para que local y CI no se separen.
 
 La rama `gh-pages` la maneja el workflow: no se toca a mano.
 
----
 
-## Si algo no se ve como esperabas
-
-1. **¿Estás mirando el build actual?** `rm -rf _site .quarto && quarto render`.
-   Un `quarto preview` viejo en otra pestaña sirve la versión anterior.
-2. **¿La regla CSS está aplicándose o solo existe?** Que aparezca en el CSS
-   compilado no significa que gane. Quarto usa selectores muy específicos
-   (`div.quarto-about-trestles .about-entity .about-link`, por ejemplo); en el
-   inspector, mirá la pestaña Computed y fijate qué regla tacha a cuál.
-3. **¿Un CSS de CDN no hace nada?** Revisá que no tenga un `integrity` incorrecto:
-   el navegador descarta la hoja entera sin decir nada.
