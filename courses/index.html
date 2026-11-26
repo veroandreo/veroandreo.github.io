@@ -31,6 +31,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../assets/img/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-listing/list.min.js"></script>
+<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -40,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-21a2f461a1d6f6f51f9ce68634112a7f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8561704fa7435d36195c40975921e889.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7377e45a9da26864018c499ef738da15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -68,13 +70,72 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-courses .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-date','listing-type','listing-institution','listing-location','listing-lang','listing-url','listing-note',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
+      page: 25,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
+      searchColumns: ["listing-title","listing-date","listing-type","listing-institution","listing-location","listing-lang","listing-url","listing-note"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-courses'] = new List('listing-courses', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="../assets/academicons/css/all.css">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -133,9 +194,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -163,27 +222,560 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<ul>
-<li><strong><a href="https://veroandreo.github.io/curso-grass-gis/">Procesamiento y análisis de series temporales en GRASS GIS</a></strong>. Postgraduate course. Instituto Gulich. CONAE-UNC. September, 2023.</li>
-<li><strong><a href="https://veroandreo.github.io/grass_ncsu_2023/">Using Satellite Data for Species Distribution Modeling with GRASS GIS and R</a></strong>. Workshop. Center for Geospatial Analytics. North Carolina State University. Raleigh, NC. USA. April, 2023.</li>
-<li><strong><a href="https://github.com/veroandreo/foss4g2022_grass4rs">GRASS GIS for remote sensing data processing and analysis</a></strong>. FOSS4G 2022 - Florence, Italy. August, 2022.</li>
-<li><strong><a href="https://gitlab.com/veroandreo/maie-procesamiento/-/tree/taller-grass-online">Procesamiento y análisis de datos espaciales en GRASS GIS</a></strong>. Online workshop. Instituto Gulich. CONAE-UNC. March, 2021.</li>
-<li><strong><a href="https://gitlab.com/veroandreo/maie-procesamiento">Procesamiento digital de imágenes satelitales y SIG</a></strong>. Maestría en Aplicaciones de la Información Espacial. Instituto Gulich. CONAE-UNC. August, 2020.</li>
-<li><strong><a href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_rstats_disease_ecology">Analysis of space-time satellite data for disease ecology applications with GRASS GIS and R stats</a></strong>. OpenGeoHub Summer School - Muenster, Germany. September, 2019</li>
-<li><strong><a href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_lst">Analyzing space-time satellite data with GRASS GIS for environmental monitoring</a></strong>. OpenGeoHub Summer School - Muenster, Germany. September, 2019.</li>
-<li><strong><a href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/intro">Introduction to GRASS GIS</a></strong>. OpenGeoHub Summer School - Muenster, Germany. September, 2019. Joint presentation with Markus Neteler.</li>
-<li><strong><a href="https://github.com/veroandreo/tgrass-foss4g2019">Spatio-temporal data processing &amp; visualization in GRASS GIS</a></strong>. FOSS4G 2019 - Bucharest, Romania. August, 2019.</li>
-<li><strong>Object-based image analysis (OBIA) with GRASS GIS</strong>. FOSS4G 2019 - Bucharest, Romania. August, 2019.</li>
-<li><strong><a href="https://gitlab.com/veroandreo/grass-gis-conae">Manejo y análisis de series temporales en GRASS GIS</a></strong>. Instituto Gulich. CONAE-UNC. April, 2019.</li>
-<li><strong><a href="https://gitlab.com/veroandreo/grass-gis-short-course-cba">Manejo y análisis series de tiempo en GRASS GIS</a></strong>. Universidad Nacional de Córdoba. Argentina. December, 2018.</li>
-<li><strong><a href="https://gitlab.com/veroandreo/curso-grass-gis-rioiv">Procesamiento de series de tiempo con GRASS GIS</a></strong>. Aplicaciones en Ecología y Ambiente. UNRC. Córdoba, Argentina. October, 2018.</li>
-<li><strong><a href="https://github.com/veroandreo/grass_foss4g_2018_workshop">Big geodata management and analysis using GRASS GIS</a></strong>. FOSS4G 2018 - Dar es Salaam, Tanzania. August, 2018.</li>
-<li><strong><a href="https://github.com/veroandreo/grass_workshop_itc">GRASS GIS crash course</a></strong>. ITC - University of Twente, The Netherlands. November, 2017.</li>
-<li><strong><a href="https://github.com/veroandreo/tgrass_workshop_foss4g_eu">TGRASS: temporal data processing with GRASS GIS</a></strong>. FOSS4G Europe - Paris, France. July, 2017.</li>
-<li><strong>Biología y Ecología de huéspedes y vectores</strong>. Maestría en Aplicaciones de la Información Espacial. Instituto Gulich. CONAE-UNC. Córdoba, Argentina. May, 2016.</li>
-<li><strong>TGRASS: Procesamiento de series de tiempo con GRASS GIS</strong>. FOSS4G Argentina. Buenos Aires, Argentina. April, 2016.</li>
-<li><strong>Introducción a GRASS GIS</strong>. ISEA - UNC. Córdoba, Argentina. November, 2015.</li>
-</ul>
+<div id="listing-courses" class="quarto-listing quarto-listing-container-custom">
+<div class="course-filters" role="group" aria-label="Filter by type">
+  <button type="button" class="course-filter active" data-type="all">All <span class="count">26</span></button>
+
+  <button type="button" class="course-filter type-workshop" data-type="workshop">Workshop <span class="count">12</span></button>
+
+  <button type="button" class="course-filter type-postgraduate" data-type="postgraduate">Postgraduate <span class="count">4</span></button>
+
+  <button type="button" class="course-filter type-summer-school" data-type="summer-school">Summer school <span class="count">5</span></button>
+
+  <button type="button" class="course-filter type-course" data-type="course">Course <span class="count">2</span></button>
+
+  <button type="button" class="course-filter type-short-course" data-type="short-course">Short course <span class="count">3</span></button>
+
+</div>
+
+<div class="course-timeline">
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2026</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://veroandreo.github.io/pavia-2026/notebooks/" target="_blank" rel="noopener">From satellite data to disease risk maps: a practical introduction to species distribution modeling</a>
+        </h3>
+        <p class="course-meta">
+          University of Pavia, HerIT4future project <span class="sep">·</span> Pavia, Italy <span class="sep">·</span> May 2026
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://veroandreo.github.io/pavia-2026/notebooks/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Course site</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://veroandreo.github.io/jornadas360-biologia/taller_jornadas360.html" target="_blank" rel="noopener">Análisis de severidad de incendios y estimación de área quemada</a>
+        </h3>
+        <p class="course-meta">
+          Jornadas UNC 360 - Edición Biología, Universidad Nacional de Córdoba <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Apr 2026
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://veroandreo.github.io/jornadas360-biologia/taller_jornadas360.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Course site</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2024</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/foss4g2024_grass4rs" target="_blank" rel="noopener">GRASS GIS for Earth Observation data processing with Jupyter notebooks</a>
+        </h3>
+        <p class="course-meta">
+          FOSS4G 2024 <span class="sep">·</span> Belém, Brazil <span class="sep">·</span> Dec 2024
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/foss4g2024_grass4rs" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://veroandreo.github.io/grass_foss4geu_2024/" target="_blank" rel="noopener">Let's combine GRASS, Python and R: satellite time series data for species distribution modeling</a>
+        </h3>
+        <p class="course-meta">
+          FOSS4G Europe 2024 <span class="sep">·</span> Tartu, Estonia <span class="sep">·</span> Jul 2024
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://veroandreo.github.io/grass_foss4geu_2024/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Course site</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2023</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-postgraduate" data-type="postgraduate">
+        <div class="course-badges">
+          <span class="course-type">Postgraduate</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://veroandreo.github.io/curso-grass-gis/" target="_blank" rel="noopener">Procesamiento y análisis de series temporales en GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          Instituto Gulich, CONAE-UNC <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Sep 2023
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://veroandreo.github.io/curso-grass-gis/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Course site</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://veroandreo.github.io/grass_ncsu_2023/" target="_blank" rel="noopener">Using Satellite Data for Species Distribution Modeling with GRASS GIS and R</a>
+        </h3>
+        <p class="course-meta">
+          Center for Geospatial Analytics, North Carolina State University <span class="sep">·</span> Raleigh, NC, USA <span class="sep">·</span> Apr 2023
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://veroandreo.github.io/grass_ncsu_2023/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Course site</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/Taller_IG_Git_GitHub" target="_blank" rel="noopener">Taller git &amp; GitHub</a>
+        </h3>
+        <p class="course-meta">
+          Instituto Gulich, CONAE-UNC <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Mar 2023
+        </p>
+        <p class="course-note">Joint workshop with Pablo Paccioretti</p>
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/Taller_IG_Git_GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2022</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/foss4g2022_grass4rs" target="_blank" rel="noopener">GRASS GIS for remote sensing data processing and analysis</a>
+        </h3>
+        <p class="course-meta">
+          FOSS4G 2022 <span class="sep">·</span> Florence, Italy <span class="sep">·</span> Aug 2022
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/foss4g2022_grass4rs" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2021</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-summer-school" data-type="summer-school">
+        <div class="course-badges">
+          <span class="course-type">Summer school</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://veroandreo.github.io/grass_opengeohub2021/presentation.html" target="_blank" rel="noopener">Analyzing space-time satellite data for disease ecology applications with GRASS GIS and R</a>
+        </h3>
+        <p class="course-meta">
+          OpenGeoHub Summer School 2021 <span class="sep">·</span> Online <span class="sep">·</span> Aug 2021
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://veroandreo.github.io/grass_opengeohub2021/presentation.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Course site</a>
+        
+      </article>
+
+      <article class="course-card type-course" data-type="course">
+        <div class="course-badges">
+          <span class="course-type">Course</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://gitlab.com/veroandreo/maie-procesamiento/-/tree/taller-grass-online" target="_blank" rel="noopener">Procesamiento y análisis de datos espaciales en GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          Instituto Gulich, CONAE-UNC <span class="sep">·</span> Online <span class="sep">·</span> Mar 2021
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://gitlab.com/veroandreo/maie-procesamiento/-/tree/taller-grass-online" target="_blank" rel="noopener"><i class="fa-brands fa-gitlab" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2020</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-postgraduate" data-type="postgraduate">
+        <div class="course-badges">
+          <span class="course-type">Postgraduate</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://gitlab.com/veroandreo/maie-procesamiento" target="_blank" rel="noopener">Procesamiento digital de imágenes satelitales y SIG</a>
+        </h3>
+        <p class="course-meta">
+          Maestría en Aplicaciones de la Información Espacial, Instituto Gulich, CONAE-UNC <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Aug 2020
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://gitlab.com/veroandreo/maie-procesamiento" target="_blank" rel="noopener"><i class="fa-brands fa-gitlab" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2019</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-summer-school" data-type="summer-school">
+        <div class="course-badges">
+          <span class="course-type">Summer school</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_rstats_disease_ecology" target="_blank" rel="noopener">Analysis of space-time satellite data for disease ecology applications with GRASS GIS and R stats</a>
+        </h3>
+        <p class="course-meta">
+          OpenGeoHub Summer School <span class="sep">·</span> Münster, Germany <span class="sep">·</span> Sep 2019
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_rstats_disease_ecology" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-summer-school" data-type="summer-school">
+        <div class="course-badges">
+          <span class="course-type">Summer school</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_lst" target="_blank" rel="noopener">Analyzing space-time satellite data with GRASS GIS for environmental monitoring</a>
+        </h3>
+        <p class="course-meta">
+          OpenGeoHub Summer School <span class="sep">·</span> Münster, Germany <span class="sep">·</span> Sep 2019
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/tgrass_lst" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-summer-school" data-type="summer-school">
+        <div class="course-badges">
+          <span class="course-type">Summer school</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/intro" target="_blank" rel="noopener">Introduction to GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          OpenGeoHub Summer School <span class="sep">·</span> Münster, Germany <span class="sep">·</span> Sep 2019
+        </p>
+        <p class="course-note">Joint presentation with Markus Neteler</p>
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/grass_opengeohub2019/tree/master/slides/intro" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/tgrass-foss4g2019" target="_blank" rel="noopener">Spatio-temporal data processing &amp; visualization in GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          FOSS4G 2019 <span class="sep">·</span> Bucharest, Romania <span class="sep">·</span> Aug 2019
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/tgrass-foss4g2019" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title no-anchor">
+          Object-based image analysis (OBIA) with GRASS GIS
+        </h3>
+        <p class="course-meta">
+          FOSS4G 2019 <span class="sep">·</span> Bucharest, Romania <span class="sep">·</span> Aug 2019
+        </p>
+        
+        
+      </article>
+
+      <article class="course-card type-short-course" data-type="short-course">
+        <div class="course-badges">
+          <span class="course-type">Short course</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://gitlab.com/veroandreo/grass-gis-conae" target="_blank" rel="noopener">Manejo y análisis de series temporales en GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          Instituto Gulich, CONAE-UNC <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Apr 2019
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://gitlab.com/veroandreo/grass-gis-conae" target="_blank" rel="noopener"><i class="fa-brands fa-gitlab" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2018</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-short-course" data-type="short-course">
+        <div class="course-badges">
+          <span class="course-type">Short course</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://gitlab.com/veroandreo/grass-gis-short-course-cba" target="_blank" rel="noopener">Manejo y análisis series de tiempo en GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          Universidad Nacional de Córdoba <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Dec 2018
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://gitlab.com/veroandreo/grass-gis-short-course-cba" target="_blank" rel="noopener"><i class="fa-brands fa-gitlab" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-postgraduate" data-type="postgraduate">
+        <div class="course-badges">
+          <span class="course-type">Postgraduate</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://gitlab.com/veroandreo/curso-grass-gis-rioiv" target="_blank" rel="noopener">Procesamiento de series de tiempo con GRASS GIS: aplicaciones en Ecología y Ambiente</a>
+        </h3>
+        <p class="course-meta">
+          Universidad Nacional de Río Cuarto <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Oct 2018
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://gitlab.com/veroandreo/curso-grass-gis-rioiv" target="_blank" rel="noopener"><i class="fa-brands fa-gitlab" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/grass_foss4g_2018_workshop" target="_blank" rel="noopener">Big geodata management and analysis using GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          FOSS4G 2018 <span class="sep">·</span> Dar es Salaam, Tanzania <span class="sep">·</span> Aug 2018
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/grass_foss4g_2018_workshop" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-summer-school" data-type="summer-school">
+        <div class="course-badges">
+          <span class="course-type">Summer school</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://gitlab.com/veroandreo/grass-gis-geostat-2018/-/blob/master/pdf/tgrass.pdf" target="_blank" rel="noopener">Spatio-temporal data processing and visualization with GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          GEOSTAT Summer School 2018 <span class="sep">·</span> Prague, Czech Republic <span class="sep">·</span> Aug 2018
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://gitlab.com/veroandreo/grass-gis-geostat-2018/-/blob/master/pdf/tgrass.pdf" target="_blank" rel="noopener"><i class="fa-brands fa-gitlab" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2017</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-short-course" data-type="short-course">
+        <div class="course-badges">
+          <span class="course-type">Short course</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/grass_workshop_itc" target="_blank" rel="noopener">GRASS GIS crash course</a>
+        </h3>
+        <p class="course-meta">
+          ITC, University of Twente <span class="sep">·</span> Enschede, The Netherlands <span class="sep">·</span> Nov 2017
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/grass_workshop_itc" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">EN</span>
+        </div>
+        <h3 class="course-title anchored">
+          <a class="no-external" href="https://github.com/veroandreo/tgrass_workshop_foss4g_eu" target="_blank" rel="noopener">TGRASS: temporal data processing with GRASS GIS</a>
+        </h3>
+        <p class="course-meta">
+          FOSS4G Europe <span class="sep">·</span> Paris, France <span class="sep">·</span> Jul 2017
+        </p>
+        
+        
+        <a class="course-link no-external" href="https://github.com/veroandreo/tgrass_workshop_foss4g_eu" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Material</a>
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2016</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-postgraduate" data-type="postgraduate">
+        <div class="course-badges">
+          <span class="course-type">Postgraduate</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title no-anchor">
+          Biología y Ecología de huéspedes y vectores
+        </h3>
+        <p class="course-meta">
+          Maestría en Aplicaciones de la Información Espacial, Instituto Gulich, CONAE-UNC <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> May 2016
+        </p>
+        
+        
+      </article>
+
+      <article class="course-card type-workshop" data-type="workshop">
+        <div class="course-badges">
+          <span class="course-type">Workshop</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title no-anchor">
+          TGRASS: Procesamiento de series de tiempo con GRASS GIS
+        </h3>
+        <p class="course-meta">
+          FOSS4G Argentina <span class="sep">·</span> Buenos Aires, Argentina <span class="sep">·</span> Apr 2016
+        </p>
+        
+        
+      </article>
+
+    </div>
+  </section>
+
+  <section class="course-year">
+    <h2 class="course-year-label anchored">2015</h2>
+    <div class="course-year-items">
+
+      <article class="course-card type-course" data-type="course">
+        <div class="course-badges">
+          <span class="course-type">Course</span>
+          <span class="course-lang">ES</span>
+        </div>
+        <h3 class="course-title no-anchor">
+          Introducción a GRASS GIS
+        </h3>
+        <p class="course-meta">
+          ISEA, Universidad Nacional de Córdoba <span class="sep">·</span> Córdoba, Argentina <span class="sep">·</span> Nov 2015
+        </p>
+        
+        
+      </article>
+
+    </div>
+  </section>
+
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+<nav id="courses-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
+</div>
+<script>
+  // Filtro por tipo: oculta las tarjetas de otros tipos y los años que quedan vacíos.
+  document.querySelectorAll(".course-filter").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var type = btn.dataset.type;
+      document.querySelectorAll(".course-filter").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      document.querySelectorAll(".course-card").forEach(function (card) {
+        card.hidden = type !== "all" && card.dataset.type !== type;
+      });
+      document.querySelectorAll(".course-year").forEach(function (year) {
+        year.hidden = !year.querySelector(".course-card:not([hidden])");
+      });
+    });
+  });
+
+</script>
+
 
 
 

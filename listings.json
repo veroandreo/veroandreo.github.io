@@ -77,6 +77,10 @@
     ]
   },
   {
+    "listing": "/courses/index.html",
+    "items": []
+  },
+  {
     "listing": "/index.html",
     "items": [
       "/publications/2026-11-18-dengue-spatiotemporal-argentina/index.html",
