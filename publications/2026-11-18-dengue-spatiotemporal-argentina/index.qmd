@@ -1,0 +1,30 @@
+---
+title: "Spatio-temporal modeling of dengue in Argentina (2009–2025): factors associated with reported incidence, spatial patterns, and implications for prevention planning"
+date: '2026-11-18'
+author:
+- name: J. Piette
+- name: C. Linard
+- name: C. Morlighem
+- name: V. Andreo
+pub-type: Journal article
+doi: 10.1186/s12942-026-00513-2
+categories:
+- Dengue
+- Modeling
+- Risk mapping
+- Climate
+- Public health
+image: featured.png
+image-alt: "(A) Dengue risk classification map; (B) priority departments (top 20% by predicted risk)."
+---
+
+
+[PDF](https://doi.org/10.1186/s12942-026-00513-2)
+
+## Abstract
+
+Background: Dengue has expanded markedly in Argentina, with Aedes aegypti now established in temperate provinces and successive epidemics culminating in a record outbreak in 2024. Disentangling large-scale inter-annual climate variability from local environmental and socio-infrastructural conditions is essential for targeted prevention, yet few studies have modelled the determinants of reported dengue incidence across Argentina's heterogeneous transmission zones at national scale. Methods: We analysed 817,699 dengue cases reported across 473 departments in northern and central Argentina from 2009 to 2025 using Bayesian hierarchical spatio-temporal models within the integrated nested Laplace approximation (INLA) framework. A zero-inflated negative binomial distribution accounted for overdispersion and excess zeros; spatial, temporal and space–time random effects were combined with climatic, environmental and sociodemographic covariates; ENSO was represented by the continuous Oceanic Niño Index averaged over the September–April transmission window; and predictive performance was assessed through forward-chaining temporal cross-validation. Results: Dengue incidence showed strong inter-annual variability, peaking in 2024. Warmer ENSO conditions were associated with higher reported incidence independently of seasonal climate. Higher current-summer temperature and relative humidity were associated with increased risk, while previous-spring temperature showed a non-linear inverse association with reported incidence in the following season. Reported incidence was higher where a larger share of the population lives within 500 m of waste-disposal sites. Out of sample, the model consistently ranked departments by risk but did not predict the intensity of a season. Conclusions: Large-scale climate variability, seasonal weather and local environmental conditions are jointly associated with reported dengue incidence in Argentina. Bayesian risk mapping can support the spatial targeting of prevention, but the evidence presented does not support its use to forecast epidemic magnitude.
+
+## Citation
+
+J. Piette, C. Linard, C. Morlighem, V. Andreo (2026). Spatio-temporal modeling of dengue in Argentina (2009–2025): factors associated with reported incidence, spatial patterns, and implications for prevention planning. *International Journal of Health Geographics*. <https://doi.org/10.1186/s12942-026-00513-2>
