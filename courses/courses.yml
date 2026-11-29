@@ -10,6 +10,14 @@
 #   url          material del curso (opcional; sin url no hay botón)
 #   note         línea extra opcional (co-docentes, etc.)
 
+- title: Modelado de nicho ecológico para predecir la distribución espacial de vectores de enfermedades
+  date: 2026-11-01
+  type: Workshop
+  institution: "Curso Aplicaciones avanzadas de datos satelitales abiertos, Proyecto ASI-IILA"
+  location: Córdoba, Argentina
+  lang: es
+  url: https://github.com/veroandreo/iila-2026
+
 - title: "From satellite data to disease risk maps: a practical introduction to species distribution modeling"
   date: 2026-05-01
   type: Workshop
