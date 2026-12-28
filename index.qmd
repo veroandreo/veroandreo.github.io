@@ -64,8 +64,8 @@ to be useful.
 
 That work runs on open source tools, and part of my time goes back
 into them. I am part of the
-[GRASS](https://grass.osgeo.org/) development team and have chaired its
-[Project Steering Committee](https://trac.osgeo.org/grass/wiki/PSC) since 2021,
+[GRASS](https://grass.osgeo.org/) development team and I chaired its
+[Project Steering Committee](https://trac.osgeo.org/grass/wiki/PSC) from 2021 to 2026. 
 I teach GRASS and geospatial courses regularly, and I am an active member of
 [OSGeo](https://www.osgeo.org/) and the FOSS4G community.
 :::
