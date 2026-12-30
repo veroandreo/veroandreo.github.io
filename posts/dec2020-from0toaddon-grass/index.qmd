@@ -59,7 +59,7 @@ and there and also organized a
 While preparing material for those workshops and courses, I started 
 learning *git*. This helped me to be (more or less!) ready 
 when GRASS moved from svn to [GitHub](https://github.com/OSGeo/grass). 
-Furthermore, after setting up my [own website](https://veroandreo.gitlab.io/) 
+Furthermore, after setting up my own website 
 with Hugo and the Academic theme, I became pretty familiar with such a 
 technology. This lead to a strong involvement in the 
 [new GRASS website](https://grass.osgeo.org/) that we launched by mid 
